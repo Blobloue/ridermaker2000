@@ -356,6 +356,7 @@ textarea.grow{min-height:36px;resize:none;overflow:hidden}
 #printRoot .rhead span:last-child{text-align:right}
 #printRoot .rbody{height:252mm;margin-top:4mm;overflow:hidden}
 #printRoot .sh{font-size:15px;font-weight:700;padding:12px 0 4px}
+#printRoot .thx{text-align:center;font-size:30px;font-weight:700;line-height:1.2;padding:26px 0 6px}
 #printRoot table{width:100%;border-collapse:collapse}
 #printRoot th,#printRoot td{border-bottom:1px solid #cfd6dc;padding:2px 5px;text-align:left;vertical-align:top;font-size:12px}
 #printRoot th{font-size:10.5px;color:#555;border-bottom:1.5px solid #888}
@@ -701,12 +702,14 @@ body.tabsdd .brand small{font-size:12px;margin:0;display:inline!important}
 .pdfrow .cl{font-size:12px;color:var(--muted);flex:none}
 .pdfrow>.pp{display:inline-flex;align-items:center}
 .pdfrow>.pp>summary.qm{width:30px;height:30px}
+.pdfrow.nolist .sgm{opacity:.4}
+.pdfrow .pdfshow{margin-left:auto}
 .sgm{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel2)}
 .sgm label{position:relative;display:flex;align-items:center;justify-content:center;height:32px;padding:0 18px;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
 .sgm label+label{border-left:1px solid var(--line)}
 .sgm label.on{background:#2f6b49;color:#fff}
 .sgm input{position:absolute;opacity:0;pointer-events:none;inset:0}
-@media (max-width:640px){.pdfrow{display:grid;grid-template-columns:1fr auto;grid-template-areas:'l q' 's s';row-gap:6px}.pdfrow>.cl{grid-area:l}.pdfrow>.pp{grid-area:q;justify-self:end}.pdfrow>.sgm{grid-area:s;width:100%}.sgm label{flex:1}}
+@media (max-width:640px){.pdfrow{display:grid;grid-template-columns:1fr auto;grid-template-areas:'l q' 's s' 'c c';row-gap:6px}.pdfrow>.pdfshow{grid-area:c;margin-left:0}.pdfrow>.cl{grid-area:l}.pdfrow>.pp{grid-area:q;justify-self:end}.pdfrow>.sgm{grid-area:s;width:100%}.sgm label{flex:1}}
 tr.pdfwide>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 /* DI-Box: egy keret, a DI felirat vastagabb */
 .tag.dbox{border:1.5px solid currentColor;font-weight:600}
@@ -719,7 +722,7 @@ tr.pdfwide>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <header id="top">
   <button id="menuL" class="btn ico only-small" aria-label="Menü">☰</button>
   <button id="homeBtn" class="btn ico" title="Projektek" aria-label="Projektek"><svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 7.5 8 2.5l6 5"/><path d="M3.8 6.3V13.5h3V10h2.4v3.5h3V6.3"/></svg></button>
-  <b class="brand">RiderMaker2000 <small id="verLbl">v1.70</small></b>
+  <b class="brand">RiderMaker2000 <small id="verLbl">v1.72</small></b>
   <input id="bandName" type="text" placeholder="Zenekar neve">
   <span id="verBox"><input id="verName" type="text" placeholder="Verzió neve" title="Verzió neve"><select id="verSel" title="Verziók"></select></span>
   <select id="tabSel" title="Nézet"><option value="stage">Stageplot</option><option value="ch">Csatornalista</option><option value="req">Kérések</option><option value="con">Kontaktok</option></select>
@@ -739,7 +742,7 @@ tr.pdfwide>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <div id="scrim"></div>
 <div id="toast"></div>
 <div id="dlg"><div class="dbox"><b id="dlgT">Új projekt</b><input type="text" id="dlgI" placeholder="Zenekar / projekt neve"><div class="line"><button class="btn pri" id="dlgOk">Létrehozás</button><button class="btn" id="dlgNo">Mégse</button></div></div></div>
-<div id="dlgH"><div class="hbox"><div class="hhead"><b>Leírás</b><span class="hint2">RiderMaker2000 v1.70</span><button class="btn" id="dlgHX">Bezárás</button></div><div class="hbody"><h1>RiderMaker2000</h1>
+<div id="dlgH"><div class="hbox"><div class="hhead"><b>Leírás</b><span class="hint2">RiderMaker2000 v1.72</span><button class="btn" id="dlgHX">Bezárás</button></div><div class="hbody"><h1>RiderMaker2000</h1>
 <p>Technikai rider egy helyen: stageplot, csatornalista, kérések és kontaktok, a végén egy tiszta, kinyomtatható PDF.</p>
 <h2>1. Hol vannak az adataid?</h2>
 <p><b>Minden automatikusan mentődik, a böngészőbe, ezen az eszközön.</b> Nincs fiók, nincs szerver, a ridereidet senki más nem látja, a GitHubra csak maga a program kerül fel.</p>
@@ -786,7 +789,7 @@ tr.pdfwide>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 </ul>
 <h3>Kérések</h3>
 <ul>
-<li><b>Amire szükségünk van:</b> a program kiszámolja a stageplotból (XLR, DI-box, kis és nagy állvány, mikrofonok, dobmikrofon szett dobtestekkel, rádiós mikrofon külön, áram, stagebox). Minden sor átírható, pipával kivehető a PDF-ből.</li>
+<li><b>Amire szükségünk van:</b> a program kiszámolja a stageplotból (XLR, DI-box, kis és nagy állvány, mikrofonok, dobmikrofon szett dobtestekkel, rádiós mikrofon külön, áram, stagebox). Minden sor átírható, pipával kivehető a PDF-ből. Az XLR kábelt a saját mikrofonhoz és IEM-hez is kéri a helytől (RF eszköznél nincs kábel).</li><li><b>Köszönjük szépen!</b> felirat: a Kérések fül alján kapcsolható, a rider utolsó oldalán jelenik meg, középen, nagy betűvel.</li>
 <li><b>Backline igény:</b> dob, gitárláda, basszusláda, billentyűállvány, saját tételekkel bővíthető.</li>
 <li><b>Kérések:</b> + Új kérés, presetből vagy saját szöveggel (router, kommunikáció, keverő stb.), pipa = bekerül a PDF-be.</li>
 <li><b>Egyéb megjegyzés:</b> szabad szöveg a végére.</li>
@@ -942,7 +945,7 @@ const ROW = {
   note:  () => ({id:uid(), type:'note', text:''})
 };
 const newBlock = (x, y) => ({id:uid(), x, y, w:280, h:null, fs:18, auto:true, title:'Hangszer', name:'', comp:false, rows:[]});
-const defaultState = () => ({v:4, name:'', stage:{w:6, d:4}, smart:true, showSize:false, snap:true, flip:false, flipMove:true, numbering:'auto', opMode:'both', req:null, contacts:[], date:'', offIn:0, offOut:0, accepted:{},
+const defaultState = () => ({v:4, name:'', stage:{w:6, d:4}, smart:true, noChPdf:false, thanks:false, showSize:false, snap:true, flip:false, flipMove:true, numbering:'auto', opMode:'both', req:null, contacts:[], date:'', offIn:0, offOut:0, accepted:{},
   cols:{src:true, kind:true, model:true, stand:true, rf:true, dbox:true, note:false}, blocks:[]});
 
 const BL_DEFAULTS = ['Dob', 'Gitárláda', 'Basszusláda', 'Billentyűállvány'];
@@ -991,6 +994,8 @@ function normalize(o) {
   s.opMode = ['both', 'num', 'cont'].indexOf(s.opMode) >= 0 ? s.opMode : 'both';
   s.flip = !!s.flip;
   s.smart = (o && o.smart !== undefined) ? !!o.smart : true;
+  s.noChPdf = !!(o && o.noChPdf);
+  s.thanks = !!(o && o.thanks);
   s.flipMove = (o && o.flipMove !== undefined) ? !!o.flipMove : !(o && o.flipKeep);
   s.stage = Object.assign({w:6, d:4}, (o && o.stage) || {});
   s.accepted = {};
@@ -1153,22 +1158,21 @@ function calc() {
     if (r.gap || dupCopy(b, r)) continue;
     const c = cnt(r);
     if (r.type === 'in') {
-      if (!r.own) {
-        if (r.kind === 'di') {
-          t.dbox += c;
-          if (r.dbox === 'active') t.dA += c; else if (r.dbox === 'passive') t.dP += c; else if (r.dbox === 'both') t.dB += c; else t.dU += c;
-        }
-        if (r.rf) { if (r.kind === 'mic' || r.kind === 'di' || r.kind === 'xlr') t.rfSkip += c; }
-        else {
-          if (r.kind === 'mic') { t.xlr += c; t.xp.mic += c; }
-          else if (r.kind === 'di') { t.xlr += c; t.xp.di += c; }
-          else if (r.kind === 'xlr') { t.xlr += c; t.xp.xlr += c; }
-          else if (r.kind === 'trs') t.trs += c;
-        }
+      /* DI-box csak akkor kérés, ha nem saját; az XLR kábel viszont a saját eszközhöz is kell a helytől */
+      if (!r.own && r.kind === 'di') {
+        t.dbox += c;
+        if (r.dbox === 'active') t.dA += c; else if (r.dbox === 'passive') t.dP += c; else if (r.dbox === 'both') t.dB += c; else t.dU += c;
+      }
+      if (r.rf) { if (r.kind === 'mic' || r.kind === 'di' || r.kind === 'xlr') t.rfSkip += c; }
+      else {
+        if (r.kind === 'mic') { t.xlr += c; t.xp.mic += c; }
+        else if (r.kind === 'di') { t.xlr += c; t.xp.di += c; }
+        else if (r.kind === 'xlr') { t.xlr += c; t.xp.xlr += c; }
+        else if (r.kind === 'trs' && !r.own) t.trs += c;
       }
       if (r.kind === 'mic' && r.stand && !r.standOwn) { if (r.stand === 'S') t.sS += c; else t.sL += c; }
     } else if (r.type === 'out') {
-      if (!r.own && r.kind === 'iem') { if (r.rf) t.rfSkip += c; else { t.xlr += c; t.xp.iem += c; } }
+      if (r.kind === 'iem') { if (r.rf) t.rfSkip += c; else { t.xlr += c; t.xp.iem += c; } }
     } else if (r.type === 'power') {
       if (!r.own) { const v = (r.volt || '').trim() || '?'; t.power[v] = (t.power[v] || 0) + c; }
     }
@@ -1669,14 +1673,16 @@ function renderChannels() {
     '<div class="colchips"><span class="cl">Oszlopok:</span>' +
     Object.keys(COL_FULL).map(k => '<label class="cchip' + (colOn(k) ? ' on' : '') + '"><input type="checkbox" data-col="' + k + '"' + (colOn(k) ? ' checked' : '') + '><span class="lsl">' + COL_FULL[k] + '</span><span class="lsh">' + COL_SHORT[k] + '</span></label>').join('') + '</div>' +
     '<details class="pp"><summary class="qm">?</summary><div class="ppb"><p class="hint">' + (S.manual ? 'Kézi mód: a csatornalista független a stageplottól. Számot szabadon átírhatsz, a többi nem tolódik. Húzáskor a számok a helyükön maradnak, a tartalom mozog. ' : '') + 'A 🔗 jelű sorok a stageplothoz kötöttek. A számok a sorrendből jönnek. A sorokat a ⠿ fogantyúval húzhatod, ez csak a sorrendet változtatja, a stageplotot nem. Ha átírsz egy számot, onnan folytatódik a számozás, és 📌 jelzi a fix kezdőszámot. A 📌-re koppintva (vagy a szám törlésével) újra automatikus lesz. Zöld mező = kitöltve, szürke dőlt = automatikus érték. A „Kézi sorok” csak a listán vannak, a stageploton nem.</p></div></details></div>' +
-    '<div class="pdfrow"><span class="cl">PDF info:</span><span class="sgm" title="Hogyan kerül az infó a PDF csatornalistájába. A szerkesztő oszlopai nem változnak.">' +
+    '<div class="pdfrow' + (S.noChPdf ? ' nolist' : '') + '"><span class="cl">PDF info:</span><span class="sgm" title="Hogyan kerül az infó a PDF csatornalistájába. A szerkesztő oszlopai nem változnak.">' +
     '<label class="' + (!S.smart ? 'on' : '') + '"><input type="radio" name="smartm" data-smart="1" value="0"' + (!S.smart ? ' checked' : '') + '><span>Manuális</span></label>' +
     '<label class="' + (S.smart ? 'on' : '') + '"><input type="radio" name="smartm" data-smart="1" value="1"' + (S.smart ? ' checked' : '') + '><span>Auto</span></label></span>' +
-    '<details class="pp"><summary class="qm">?</summary><div class="ppb"><p class="hint"><b>PDF info:</b> azt állítja, hogyan jelenik meg az infó a PDF csatornalistájában. A szerkesztő oszlopai mindkét állásban ugyanazok, csak a PDF változik.<br><br><b>Manuális:</b> a név mellett külön Info oszlop, a bekapcsolt oszlopok tartalmával.<br><br><b>Auto:</b> minden infó egy cellában, a név után. Mikrofon: a konkrét típus (pl. SM58), ha nincs megadva, csak „mikrofon”. DI: „aktív DI” vagy „passzív DI”, ha nincs kiválasztva, csak „DI”. Utána jön az állvány, az RF és a megjegyzés, ha ki van töltve. Csak a bekapcsolt oszlopok kerülnek bele.<br><br>Ha nem fér el, a lista fölötti „PDF: …” sor jelzi.</p></div></details></div></div>';
+    '<label class="cchip pdfshow' + (!S.noChPdf ? ' on' : '') + '" title="Kikapcsolva a csatornalista nem kerül be a PDF-be"><input type="checkbox" data-showlist="1"' + (!S.noChPdf ? ' checked' : '') + '><span>Csatornalista a PDF-ben</span></label>' +
+    '<details class="pp"><summary class="qm">?</summary><div class="ppb"><p class="hint"><b>PDF info:</b> azt állítja, hogyan jelenik meg az infó a PDF csatornalistájában. A szerkesztő oszlopai mindkét állásban ugyanazok, csak a PDF változik.<br><br><b>Manuális:</b> a név mellett külön Info oszlop, a bekapcsolt oszlopok tartalmával.<br><br><b>Auto:</b> minden infó egy cellában, a név után. Mikrofon: a konkrét típus (pl. SM58), ha nincs megadva, csak „mikrofon”. DI: „aktív DI” vagy „passzív DI”, ha nincs kiválasztva, csak „DI”. Utána jön az állvány, az RF és a megjegyzés, ha ki van töltve. Csak a bekapcsolt oszlopok kerülnek bele.<br><br><b>Csatornalista a PDF-ben:</b> kikapcsolva az input és az output lista egyáltalán nem kerül a PDF-be. A stageplot, a kért dolgok és a többi marad.<br><br>Ha nem fér el, a lista fölötti „PDF: …” sor jelzi.</p></div></details></div></div>';
   const PP = printPages();
   const pdfNote = t => {
     const Lo = chLayout(t);
     if (!Lo) return '';
+    if (S.noChPdf) return '<span class="pdfn">PDF: a csatornalista nem szerepel</span>';
     const nums = a => a.slice(0, 5).map(x => x.ch[0] + '.').join(', ') + (a.length > 5 ? ' …' : '');
     let w = '';
     if (Lo.cut.length) w = ' · nem fér ki egy sorban: ' + nums(Lo.cut) + ' sor';
@@ -2269,7 +2275,8 @@ function renderRequests() {
         '<button class="btn sm ico danger" data-blact="del" title="Törlés">✕</button></div>').join('') +
       '<div class="line" style="margin-top:6px"><button class="btn sm add" data-blact="add">+ Backline tétel</button></div>' +
       '<p class="hint" style="margin:0">A pipált tételek „Backline igény” címmel kerülnek a PDF-be.</p></div>' +
-    '<div class="chbar"><b>Egyéb megjegyzés</b><textarea class="grow" data-rq="free" placeholder="Bármi, ami a helyi csapatnak fontos">' + esc(R.free) + '</textarea></div>';
+    '<div class="chbar"><b>Egyéb megjegyzés</b><textarea class="grow" data-rq="free" placeholder="Bármi, ami a helyi csapatnak fontos">' + esc(R.free) + '</textarea></div>' +
+    '<div class="chbar"><label class="inl" title="A rider utolsó oldalán, középen, nagy betűvel jelenik meg"><input type="checkbox" data-thanks="1"' + (S.thanks ? ' checked' : '') + '> „Köszönjük szépen!” felirat a rider végén (PDF)</label></div>';
   $('#reqPane').innerHTML = h;
   $$('#reqPane textarea.grow').forEach(autoGrow);
   renderSugg();
@@ -2535,7 +2542,7 @@ function buildPrintK(kf, dry) {
   if (cs.length) secs.push({head:'Kontaktok', open:'<table><tbody>', close:'</tbody></table>', sel:'tbody tr', min:3,
     items:cs.map(c => '<tr><td>' + esc2(c.name) + '</td><td>' + esc2(c.role) + '</td><td>' + esc2(c.phone) + '</td><td>' + esc2(c.email) + '</td></tr>')});
   secs.push({head:'Stageplot', open:'<div class="items">', close:'</div>', sel:'.items>*', min:1, items:[stItem]});
-  ['in', 'out'].forEach(t => { const x = chSection(t); if (x) secs.push(x); });
+  if (!S.noChPdf) ['in', 'out'].forEach(t => { const x = chSection(t); if (x) secs.push(x); });
   const nt = needTexts();
   if (nt.length) {
     const pairs = nt.map(x => '<div class="nd1">' + (x.n === '' ? '' : '<b>' + esc2(x.n) + '</b><i>×</i>') + '<span>' + esc2(x.label) + '</span></div>');
@@ -2602,6 +2609,11 @@ function buildPrintK(kf, dry) {
       if (i < n) newPage();
     }
   });
+  if (S.thanks) {
+    const th = '<div class="thx">Köszönjük szépen!</div>';
+    const tw2 = document.createElement('div'); tw2.innerHTML = th; meas.appendChild(tw2);
+    if (rem >= tw2.offsetHeight) pages[pages.length - 1].push(th); else pages.push([th]);
+  }
   const N = pages.length;
   const logo = S.logo ? '<div class="rlogow"><img class="rlogo" src="' + S.logo + '" alt=""></div>' : '';
   root.innerHTML = pages.map((pg, idx) => '<div class="rpage">' + logo + '<div class="rhead"><span>' + esc2(date) + '</span><b>' + esc2(title) + '</b><span>' + (idx + 1) + ' / ' + N + '</span></div><div class="rbody" style="height:' + bodyMM + 'mm">' + pg.join('') + '</div></div>').join('');
@@ -2899,6 +2911,7 @@ function onChange(e) {
   if (t.dataset.mch) { const f = findRow(t.dataset.mch); if (f) { const v = parseInt(t.value, 10); if (v > 0) f.r.chStart = v; else delete f.r.chStart; commit(); renderAll(); } return; }
   if (t.dataset.col) { S.cols[t.dataset.col] = t.checked; commit(); renderChannels(); return; }
   if (t.dataset.smart) { S.smart = t.value === '1'; commit(); renderChannels(); return; }
+  if (t.dataset.showlist) { S.noChPdf = !t.checked; commit(); renderChannels(); return; }
   if (!t.dataset.f) return;
   if (t.type === 'text' || t.type === 'number') { commit(); renderStagePartial(t); return; }
   setField(t);
@@ -3464,6 +3477,7 @@ function bindUI() {
       commit();
       return;
     }
+    if (t.dataset.thanks) { S.thanks = t.checked; commit(); return; }
     if (t.dataset.rq === 'on') { const it = S.req.items.find(x => x.id === t.dataset.id); if (it) it.on = t.checked; }
     else if (t.dataset.rq === 'mix') { const it = S.req.items.find(x => x.id === t.dataset.id); if (it) { it.mix = t.value; commit(); renderRequests(); return; } }
     commit();
