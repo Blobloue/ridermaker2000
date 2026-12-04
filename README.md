@@ -53,6 +53,7 @@ Egyszer megnyitva a program **net nélkül is működik**, netre kapcsolva pedig
   - Ha így nem fér el, az előnézet jelzi: kevesebb hasáb lesz, vagy ha egy hasábba sem fér ki egy sorban, kiírja, melyik sor(ok) miatt. Ezek a sorok a listán színes csíkot kapnak a szám előtt.
   - Az előnézet azt is jelzi, ha az input vagy az output lista a PDF-ben a következő oldalra kerül vagy átlóg (a PDF-ben a folytatás „Input lista (folytatás)” címet kap).
   - **Hasábok a PDF-ben:** 1–10 sor egy hasáb, 11–20 kettő, 21–30 három hasáb (ha a szöveg nem fér el, kevesebb). Alap: 8 sor hasábonként. Ha egyenlően kijön, egyenlő hasábok (12 → 6/6, 21 → 7/7/7, 30 → 10/10/10). Kicsit kevesebbnél a bal hasábok teltek (8), a jobb szélső a maradék (22 → 8/8/6, 11 → 8/3). Többnél a többlet jobbról balra töltődik, hasábonként legfeljebb +2 sorral (25 → 8/8/9, 26 → 8/8/10, 28 → 8/10/10). Ennél hosszabb lista (vagy ha a szöveg miatt kevesebb hasáb van) 8 soros sávokban megy, a maradék alul kiegyenlítve (pl. 24 sor két hasábon: 8/8 + 4/4), ha elfér az oldalon, különben a következő oldalon folytatódik.
+  - **Oszlopgombok háromállásúak** (kattintásra körbeváltanak): narancs pipa = a szerkesztőben és a PDF-ben is, ceruza = csak a szerkesztőben (számol, de a PDF-be nem kerül), üres = rejtve. A Forrás / Cél kétállású.
   - **Csatornalista a PDF-ben** kapcsoló: kikapcsolva az input és output lista egyáltalán nem kerül a PDF-be (a stageplot és a kért dolgok maradnak).
   - Új projekt alapból **Auto** módban indul. A meglévő projektek megtartják a saját beállításukat.
 
@@ -61,6 +62,7 @@ Egyszer megnyitva a program **net nélkül is működik**, netre kapcsolva pedig
 - **Amire szükségünk van:** a program kiszámolja a stageplotból (XLR, DI-box, kis és nagy állvány, mikrofonok, dobmikrofon szett dobtestekkel, rádiós mikrofon külön, áram, stagebox). Minden sor átírható, pipával kivehető a PDF-ből.
 - **Backline igény:** dob, gitárláda, basszusláda, billentyűállvány, saját tételekkel bővíthető.
 - **„Köszönjük szépen!” felirat:** a Kérések fül alján kapcsolható (alapból ki), a rider utolsó oldalán jelenik meg, középen, nagy betűvel. Ha az utolsó oldalon nem fér el, külön oldalra kerül.
+- **Blokk – Automatikus sorrend:** bekapcsolva az inputok elöl, utánuk az outputok, alul az áram; a megjegyzések a saját helyükön maradnak. Új blokknál alapból be van kapcsolva, a meglévőknél ki.
 - **Kérések:** + Új kérés, presetből vagy saját szöveggel (router, kommunikáció, keverő stb.), pipa = bekerül a PDF-be.
 - **Egyéb megjegyzés:** szabad szöveg a végére.
 

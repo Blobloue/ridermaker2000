@@ -486,6 +486,11 @@ textarea.grow{min-height:36px;resize:none;overflow:hidden}
 .cchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);cursor:pointer;white-space:nowrap;font-size:14px}
 .cchip input{margin:0}
 .cchip.on{border-color:#3d7a55}
+button.cchip{font:inherit;color:inherit}
+.cchip .cbx{width:15px;height:15px;border:1px solid #6b7a88;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;flex:none}
+.cchip.st-on{border-color:#3d7a55}.cchip.st-on .cbx{background:#ff9f0a;border-color:#ff9f0a;color:#111}
+.cchip.st-ed{border-style:dashed;border-color:#7a8a99}.cchip.st-ed .cbx{background:#4a5b6a;border-color:#4a5b6a;color:#fff}
+.cchip.st-off{opacity:.8}
 .manb{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:var(--accent);color:#111;font-weight:700;font-size:12px;flex:none}
 .mantog{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);cursor:pointer}
 .mantog input{width:20px;height:20px;margin:0;grid-row:1/3}
@@ -722,7 +727,7 @@ tr.pdfwide>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <header id="top">
   <button id="menuL" class="btn ico only-small" aria-label="Menü">☰</button>
   <button id="homeBtn" class="btn ico" title="Projektek" aria-label="Projektek"><svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 7.5 8 2.5l6 5"/><path d="M3.8 6.3V13.5h3V10h2.4v3.5h3V6.3"/></svg></button>
-  <b class="brand">RiderMaker2000 <small id="verLbl">v1.72</small></b>
+  <b class="brand">RiderMaker2000 <small id="verLbl">v1.73</small></b>
   <input id="bandName" type="text" placeholder="Zenekar neve">
   <span id="verBox"><input id="verName" type="text" placeholder="Verzió neve" title="Verzió neve"><select id="verSel" title="Verziók"></select></span>
   <select id="tabSel" title="Nézet"><option value="stage">Stageplot</option><option value="ch">Csatornalista</option><option value="req">Kérések</option><option value="con">Kontaktok</option></select>
@@ -742,7 +747,7 @@ tr.pdfwide>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <div id="scrim"></div>
 <div id="toast"></div>
 <div id="dlg"><div class="dbox"><b id="dlgT">Új projekt</b><input type="text" id="dlgI" placeholder="Zenekar / projekt neve"><div class="line"><button class="btn pri" id="dlgOk">Létrehozás</button><button class="btn" id="dlgNo">Mégse</button></div></div></div>
-<div id="dlgH"><div class="hbox"><div class="hhead"><b>Leírás</b><span class="hint2">RiderMaker2000 v1.72</span><button class="btn" id="dlgHX">Bezárás</button></div><div class="hbody"><h1>RiderMaker2000</h1>
+<div id="dlgH"><div class="hbox"><div class="hhead"><b>Leírás</b><span class="hint2">RiderMaker2000 v1.73</span><button class="btn" id="dlgHX">Bezárás</button></div><div class="hbody"><h1>RiderMaker2000</h1>
 <p>Technikai rider egy helyen: stageplot, csatornalista, kérések és kontaktok, a végén egy tiszta, kinyomtatható PDF.</p>
 <h2>1. Hol vannak az adataid?</h2>
 <p><b>Minden automatikusan mentődik, a böngészőbe, ezen az eszközön.</b> Nincs fiók, nincs szerver, a ridereidet senki más nem látja, a GitHubra csak maga a program kerül fel.</p>
@@ -789,7 +794,7 @@ tr.pdfwide>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 </ul>
 <h3>Kérések</h3>
 <ul>
-<li><b>Amire szükségünk van:</b> a program kiszámolja a stageplotból (XLR, DI-box, kis és nagy állvány, mikrofonok, dobmikrofon szett dobtestekkel, rádiós mikrofon külön, áram, stagebox). Minden sor átírható, pipával kivehető a PDF-ből. Az XLR kábelt a saját mikrofonhoz és IEM-hez is kéri a helytől (RF eszköznél nincs kábel).</li><li><b>Köszönjük szépen!</b> felirat: a Kérések fül alján kapcsolható, a rider utolsó oldalán jelenik meg, középen, nagy betűvel.</li>
+<li><b>Amire szükségünk van:</b> a program kiszámolja a stageplotból (XLR, DI-box, kis és nagy állvány, mikrofonok, dobmikrofon szett dobtestekkel, rádiós mikrofon külön, áram, stagebox). Minden sor átírható, pipával kivehető a PDF-ből. Az XLR kábelt a saját mikrofonhoz és IEM-hez is kéri a helytől (RF eszköznél nincs kábel).</li><li><b>Oszlopgombok:</b> háromállásúak (szerkesztőben és PDF-ben / csak szerkesztőben / rejtve). A „Forrás / Cél” oszlop marad kétállású.</li><li><b>Blokk: Automatikus sorrend:</b> bekapcsolva az inputok elöl, utánuk az outputok, alul az áram; a megjegyzések a saját helyükön maradnak. Új blokknál alapból be van kapcsolva, a meglévő blokkoknál ki.</li><li><b>Köszönjük szépen!</b> felirat: a Kérések fül alján kapcsolható, a rider utolsó oldalán jelenik meg, középen, nagy betűvel.</li>
 <li><b>Backline igény:</b> dob, gitárláda, basszusláda, billentyűállvány, saját tételekkel bővíthető.</li>
 <li><b>Kérések:</b> + Új kérés, presetből vagy saját szöveggel (router, kommunikáció, keverő stb.), pipa = bekerül a PDF-be.</li>
 <li><b>Egyéb megjegyzés:</b> szabad szöveg a végére.</li>
@@ -944,7 +949,7 @@ const ROW = {
   power: () => ({id:uid(), type:'power', label:'', volt:'230V', count:1, own:false}),
   note:  () => ({id:uid(), type:'note', text:''})
 };
-const newBlock = (x, y) => ({id:uid(), x, y, w:280, h:null, fs:18, auto:true, title:'Hangszer', name:'', comp:false, rows:[]});
+const newBlock = (x, y) => ({id:uid(), x, y, w:280, h:null, fs:18, auto:true, title:'Hangszer', name:'', comp:false, autoSec:true, rows:[]});
 const defaultState = () => ({v:4, name:'', stage:{w:6, d:4}, smart:true, noChPdf:false, thanks:false, showSize:false, snap:true, flip:false, flipMove:true, numbering:'auto', opMode:'both', req:null, contacts:[], date:'', offIn:0, offOut:0, accepted:{},
   cols:{src:true, kind:true, model:true, stand:true, rf:true, dbox:true, note:false}, blocks:[]});
 
@@ -1230,7 +1235,16 @@ function persist() {
   $('#saved').textContent = ok ? 'Automatikusan mentve ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') : 'Az automatikus mentés nem elérhető, használd a fájlmentést';
 }
 function enforceLocks() {
+  const ORD = {in:0, out:1, power:2};
   for (const b of S.blocks) {
+    /* automatikus szakaszok: input elöl, utána output, alul az áram; a megjegyzések a saját helyükön maradnak */
+    if (b.autoSec) {
+      const slots = new Set();
+      b.rows.forEach((r, i) => { if (r.type === 'note') slots.add(i); });
+      const rest = b.rows.filter(r => r.type !== 'note').sort((x, y) => (ORD[x.type] ?? 3) - (ORD[y.type] ?? 3));
+      let q = 0;
+      b.rows = b.rows.map((r, i) => slots.has(i) ? r : rest[q++]);
+    }
     if (!b.rows.some(r => r.lock)) continue;
     const t = b.rows.filter(r => r.lock === 'top'), m = b.rows.filter(r => r.lock !== 'top' && r.lock !== 'bottom'), bo = b.rows.filter(r => r.lock === 'bottom');
     b.rows = t.concat(m, bo);
@@ -1523,6 +1537,7 @@ function renderInsp() {
     '<label class="inl"><input type="checkbox" data-f="auto"' + (b.auto ? ' checked' : '') + '> auto kicsinyítés</label></div>' +
     '<div class="line"><span class="sec">Magasság: ' + (b.h ? Math.round(b.h) + ' px' : 'auto') + '</span><button class="btn sm" data-act="hAuto"' + (b.h ? '' : ' disabled') + '>Auto magasság</button></div>' +
     '<label class="inl wrap"><input type="checkbox" data-f="comp"' + (b.comp ? ' checked' : '') + '> Tömörített megjelenés</label>' +
+    '<label class="inl wrap" title="Bekapcsolva az inputok mindig elöl vannak, utánuk az outputok, az áram alul. A megjegyzések a saját helyükön maradnak."><input type="checkbox" data-f="autoSec"' + (b.autoSec ? ' checked' : '') + '> Automatikus sorrend: input, output, áram (megjegyzés szabad)</label>' +
     '<div class="line"><input type="text" id="presetName" value="' + esc(b.title) + '" placeholder="Preset neve" style="flex:1;min-width:110px;width:auto"><button class="btn sm" data-act="savePreset">Mentés presetként</button></div></div>' +
     '<h3>Sorok</h3>';
   b.rows.forEach((r, i) => { h += rowEditor(r, i, b.rows.length); });
@@ -1534,6 +1549,9 @@ function renderInsp() {
 
 /* ---------- csatornalista nézet ---------- */
 const colOn = k => S.cols[k] !== false;
+const colPdf = k => S.cols[k] !== false && S.cols[k] !== 'ed';
+const colSt = k => S.cols[k] === false ? 'off' : S.cols[k] === 'ed' ? 'ed' : 'on';
+const COL_TIP = {on:'Látszik a szerkesztőben és a PDF-ben is. Kattintásra: csak a szerkesztőben.', ed:'Csak a szerkesztőben látszik, a PDF-be nem kerül (a számolásban benne marad). Kattintásra: rejtve.', off:'Rejtve. Kattintásra: szerkesztőben és PDF-ben is látszik.'};
 const COL_SHORT = {src:'Forrás', kind:'Típus', model:'Eszköz', stand:'Állvány', rf:'RF', note:'Megj.'};
 const COL_FULL = {src:'Forrás / Cél', kind:'Típus', model:'Eszköz típusa', stand:'Állvány', rf:'RF', note:'Megjegyzés'};
 const COLS_IN = ['src', 'kind', 'model', 'stand', 'rf', 'note'];
@@ -1671,8 +1689,10 @@ function renderChannels() {
   let h = '<div class="chbar"><div class="line">' +
     (S.manual ? '<span class="manb" title="A ☰ menüben kapcsolható">Kézi mód</span>' : '') +
     '<div class="colchips"><span class="cl">Oszlopok:</span>' +
-    Object.keys(COL_FULL).map(k => '<label class="cchip' + (colOn(k) ? ' on' : '') + '"><input type="checkbox" data-col="' + k + '"' + (colOn(k) ? ' checked' : '') + '><span class="lsl">' + COL_FULL[k] + '</span><span class="lsh">' + COL_SHORT[k] + '</span></label>').join('') + '</div>' +
-    '<details class="pp"><summary class="qm">?</summary><div class="ppb"><p class="hint">' + (S.manual ? 'Kézi mód: a csatornalista független a stageplottól. Számot szabadon átírhatsz, a többi nem tolódik. Húzáskor a számok a helyükön maradnak, a tartalom mozog. ' : '') + 'A 🔗 jelű sorok a stageplothoz kötöttek. A számok a sorrendből jönnek. A sorokat a ⠿ fogantyúval húzhatod, ez csak a sorrendet változtatja, a stageplotot nem. Ha átírsz egy számot, onnan folytatódik a számozás, és 📌 jelzi a fix kezdőszámot. A 📌-re koppintva (vagy a szám törlésével) újra automatikus lesz. Zöld mező = kitöltve, szürke dőlt = automatikus érték. A „Kézi sorok” csak a listán vannak, a stageploton nem.</p></div></details></div>' +
+    Object.keys(COL_FULL).map(k => k === 'src'
+      ? '<label class="cchip' + (colOn(k) ? ' on' : '') + '"><input type="checkbox" data-col="' + k + '"' + (colOn(k) ? ' checked' : '') + '><span class="lsl">' + COL_FULL[k] + '</span><span class="lsh">' + COL_SHORT[k] + '</span></label>'
+      : '<button type="button" class="cchip st-' + colSt(k) + '" data-col3="' + k + '" title="' + COL_TIP[colSt(k)] + '"><span class="cbx">' + (colSt(k) === 'on' ? '✓' : colSt(k) === 'ed' ? '✎' : '') + '</span><span class="lsl">' + COL_FULL[k] + '</span><span class="lsh">' + COL_SHORT[k] + '</span></button>').join('') + '</div>' +
+    '<details class="pp"><summary class="qm">?</summary><div class="ppb"><p class="hint">' + (S.manual ? 'Kézi mód: a csatornalista független a stageplottól. Számot szabadon átírhatsz, a többi nem tolódik. Húzáskor a számok a helyükön maradnak, a tartalom mozog. ' : '') + 'Az oszlopgombok háromállásúak: narancs pipa = a szerkesztőben és a PDF-ben is látszik, ceruza (szaggatott keret) = csak a szerkesztőben látszik, de számol és a PDF-be nem kerül, üres = rejtve. Kattintásra körbeváltanak. A 🔗 jelű sorok a stageplothoz kötöttek. A számok a sorrendből jönnek. A sorokat a ⠿ fogantyúval húzhatod, ez csak a sorrendet változtatja, a stageplotot nem. Ha átírsz egy számot, onnan folytatódik a számozás, és 📌 jelzi a fix kezdőszámot. A 📌-re koppintva (vagy a szám törlésével) újra automatikus lesz. Zöld mező = kitöltve, szürke dőlt = automatikus érték. A „Kézi sorok” csak a listán vannak, a stageploton nem.</p></div></details></div>' +
     '<div class="pdfrow' + (S.noChPdf ? ' nolist' : '') + '"><span class="cl">PDF info:</span><span class="sgm" title="Hogyan kerül az infó a PDF csatornalistájába. A szerkesztő oszlopai nem változnak.">' +
     '<label class="' + (!S.smart ? 'on' : '') + '"><input type="radio" name="smartm" data-smart="1" value="0"' + (!S.smart ? ' checked' : '') + '><span>Manuális</span></label>' +
     '<label class="' + (S.smart ? 'on' : '') + '"><input type="radio" name="smartm" data-smart="1" value="1"' + (S.smart ? ' checked' : '') + '><span>Auto</span></label></span>' +
@@ -2380,7 +2400,7 @@ const PDF_CH_FS = 13.5, CH_GAP = 12, CH_NW = 36, CH_PER = 8, CH_CAP = 10, CH_MAX
 function chLayout(type) {
   const rows = chRows(type).filter(x => !x.r.gap);
   if (!rows.length) return null;
-  const on = k => colOn(k);
+  const on = k => colPdf(k);
   const infoM = x => {
     const r = x.r, a = [];
     if (type === 'in') {
@@ -3321,6 +3341,12 @@ function bindUI() {
     });
   });
   /* sorok húzása a csatornalistában */
+  $('#chPane').addEventListener('click', e => {
+    const b = e.target.closest('[data-col3]'); if (!b) return;
+    const k = b.dataset.col3, c = S.cols[k];
+    S.cols[k] = c === false ? true : c === 'ed' ? false : 'ed';
+    commit(); renderChannels();
+  });
   $('#chPane').addEventListener('pointerdown', e => {
     const h = e.target.closest('[data-drag]');
     if (!h) return;
