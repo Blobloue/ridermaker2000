@@ -98,7 +98,7 @@ aside{background:var(--panel);overflow:auto;padding:14px;min-height:0}
 .hchips>span{font-size:11px;opacity:.7;margin-right:2px}
 .hchip{font:inherit;font-size:11px;padding:2px 7px;border-radius:10px;border:1px solid var(--line,#556);background:transparent;color:inherit;cursor:pointer}
 .hchip.off{opacity:.55;text-decoration:line-through;border-style:dashed}
-.hw.hx{opacity:.35;text-decoration:line-through}
+.hw.hx,.row.hx{opacity:.35;text-decoration:line-through}
 .hbt{position:absolute;top:1px;right:1px;width:18px;height:18px;padding:0;border:0;border-radius:4px;background:transparent;font-size:11px;line-height:18px;opacity:0;cursor:pointer;color:inherit}
 td:hover>.hbt,.hbt:focus{opacity:.8}
 td.rhid>.hbt{opacity:.9}
@@ -738,7 +738,7 @@ tr.pdfwide>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <header id="top">
   <button id="menuL" class="btn ico only-small" aria-label="Menü">☰</button>
   <button id="homeBtn" class="btn ico" title="Projektek" aria-label="Projektek"><svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 7.5 8 2.5l6 5"/><path d="M3.8 6.3V13.5h3V10h2.4v3.5h3V6.3"/></svg></button>
-  <b class="brand">RiderMaker2000 <small id="verLbl">v1.75</small></b>
+  <b class="brand">RiderMaker2000 <small id="verLbl">v1.76</small></b>
   <input id="bandName" type="text" placeholder="Zenekar neve">
   <span id="verBox"><input id="verName" type="text" placeholder="Verzió neve" title="Verzió neve"><select id="verSel" title="Verziók"></select></span>
   <select id="tabSel" title="Nézet"><option value="stage">Stageplot</option><option value="ch">Csatornalista</option><option value="req">Kérések</option><option value="con">Kontaktok</option></select>
@@ -758,7 +758,7 @@ tr.pdfwide>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 <div id="scrim"></div>
 <div id="toast"></div>
 <div id="dlg"><div class="dbox"><b id="dlgT">Új projekt</b><input type="text" id="dlgI" placeholder="Zenekar / projekt neve"><div class="line"><button class="btn pri" id="dlgOk">Létrehozás</button><button class="btn" id="dlgNo">Mégse</button></div></div></div>
-<div id="dlgH"><div class="hbox"><div class="hhead"><b>Leírás</b><span class="hint2">RiderMaker2000 v1.75</span><button class="btn" id="dlgHX">Bezárás</button></div><div class="hbody"><h1>RiderMaker2000</h1>
+<div id="dlgH"><div class="hbox"><div class="hhead"><b>Leírás</b><span class="hint2">RiderMaker2000 v1.76</span><button class="btn" id="dlgHX">Bezárás</button></div><div class="hbody"><h1>RiderMaker2000</h1>
 <p>Technikai rider egy helyen: stageplot, csatornalista, kérések és kontaktok, a végén egy tiszta, kinyomtatható PDF.</p>
 <h2>1. Hol vannak az adataid?</h2>
 <p><b>Minden automatikusan mentődik, a böngészőbe, ezen az eszközön.</b> Nincs fiók, nincs szerver, a ridereidet senki más nem látja, a GitHubra csak maga a program kerül fel.</p>
@@ -1302,15 +1302,15 @@ const pbox = (txt, own) => '<span class="pbox ' + (own ? 'own' : 'venue') + '">'
 const oc = own => (own ? 'own' : 'venue');
 function rowHTML(r) {
   if (r.gap) return '';
-  if (r.type === 'note') return '<div class="row note"><span class="rt">' + (esc(r.text) || '<i>megjegyzés</i>') + '</span></div>';
+  if (r.type === 'note') return '<div class="row note' + (hv(r, 'row') ? ' hx' : '') + '"><span class="rt">' + (esc(r.text) || '<i>megjegyzés</i>') + '</span></div>';
   const nt = filled(r.note) ? '<span class="nt">' + esc(r.note) + '</span>' : '';
   if (r.type === 'in') {
     const ch = chMap[r.id];
-    const lbl = '<span class="rt">' + (filled(r.label) ? esc(r.label) : '<span class="dim">—</span>') + '</span>';
+    const lbl = hwrap(r, 'label', '<span class="rt">' + (filled(r.label) ? esc(r.label) : '<span class="dim">—</span>') + '</span>');
     let kind = '';
     if (r.kind === 'di') {
-      kind = '<span class="tag dbox ' + oc(r.own) + '"><b class="dil">DI</b>-Box' + (filled(r.model) ? ' · ' + esc(r.model) : '') + (cnt(r) > 1 ? ' ×' + cnt(r) : '') +
-        (r.dbox === 'active' ? ' · aktív' : r.dbox === 'passive' ? ' · passzív' : r.dbox === 'both' ? ' · akt./pass.' : '') + '</span>';
+      kind = '<span class="tag dbox ' + oc(r.own) + '"><b class="dil">DI</b>-Box' + hwrap(r, 'model', filled(r.model) ? '\u00a0· ' + esc(r.model) : '') + (cnt(r) > 1 ? ' ×' + cnt(r) : '') +
+        hwrap(r, 'dbox', r.dbox === 'active' ? '\u00a0· aktív' : r.dbox === 'passive' ? '\u00a0· passzív' : r.dbox === 'both' ? '\u00a0· akt./pass.' : '') + '</span>';
     } else if (r.kind === 'mic') kind = pbox(filled(r.model) ? esc(r.model) : 'mikrofon', r.own);
     else if (r.kind) kind = pbox(IN_TXT[r.kind], r.own);
     const rf = r.rf ? pbox('RF', r.rfOwn) : '';
@@ -1320,12 +1320,12 @@ function rowHTML(r) {
   }
   if (r.type === 'out') {
     const ch = chMap[r.id];
-    const lbl = filled(r.label) ? '<span class="rt">' + esc(r.label) + '</span>' : '<span class="rt"></span>';
+    const lbl = hwrap(r, 'label', filled(r.label) ? '<span class="rt">' + esc(r.label) + '</span>' : '<span class="rt"></span>');
     const con = r.kind === 'iem' ? (r.rf ? pbox('RF', r.rfOwn) : '<span class="kind">kábeles</span>') : '';
     return '<div class="row"><span class="tag out">OUT ' + rangeTxt(ch) + '</span>' + lbl + hwrap(r, 'kind', pbox(OUT_TXT[r.kind], r.own)) + hwrap(r, 'rf', con) + hwrap(r, 'note', nt) + '</div>';
   }
   if (r.type === 'power') {
-    return '<div class="row"><span class="tag power ' + oc(r.own) + '"><span class="bolt">⚡ </span>' + esc(r.volt || '') + (cnt(r) > 1 ? ' ×' + cnt(r) : '') + '</span><span class="rt">' + esc(r.label) + '</span></div>';
+    return '<div class="row' + (hv(r, 'row') ? ' hx' : '') + '"><span class="tag power ' + oc(r.own) + '"><span class="bolt">⚡ </span>' + esc(r.volt || '') + (cnt(r) > 1 ? ' ×' + cnt(r) : '') + '</span><span class="rt">' + esc(r.label) + '</span></div>';
   }
   return '';
 }
@@ -1470,7 +1470,7 @@ function rowEditor(r, i, n) {
   const id = r.id, ctrl = ctrlHTML(r, i, n);
   if (r.type === 'note') {
     return '<div class="rcard" data-rid="' + id + '"><div class="rh"><span class="ty note">Megjegyzés</span><span class="sp"></span>' + ctrl + '</div>' +
-      fld('Szöveg', inpHTML('text', id, r.text, 'szabad szöveg'), true) + '<div class="props">' + lockProp(r) + '</div></div>';
+      fld('Szöveg', inpHTML('text', id, r.text, 'szabad szöveg'), true) + '<div class="props">' + lockProp(r) + '</div>' + hideRow(r) + '</div>';
   }
   if (r.type === 'in') {
     const hasModel = r.kind === 'mic' || r.kind === 'di';
@@ -1501,7 +1501,7 @@ function rowEditor(r, i, n) {
   if (r.type === 'power') {
     return '<div class="rcard" data-rid="' + id + '"><div class="rh"><span class="ty power">Áram</span><span class="sp"></span>' + ctrl + '</div>' +
       '<div class="grid2">' + fld('Feszültség', inpHTML('volt', id, r.volt, '230V', 'ok').replace('<input ', '<input list="volts" ')) + fld('Darab', inpHTML('count', id, r.count, '', '', 'number')) + '</div>' +
-      '<div class="props">' + ownLine(r, 'Áram') + '<div class="prop' + (r.showN ? ' on' : '') + '" title="A PDF-ben szerepeljen-e a darabszám"><span class="pt">Darab a PDF-ben</span><label class="inl"><input type="checkbox" data-f="showN" data-rid="' + r.id + '"' + (r.showN ? ' checked' : '') + '></label></div>' + pinProp(r, !!(curBlock() && curBlock().comp)) + lockProp(r) + '</div>' + fld('Megjegyzés', inpHTML('label', id, r.label, 'nem kötelező'), true) + '</div>';
+      '<div class="props">' + ownLine(r, 'Áram') + '<div class="prop' + (r.showN ? ' on' : '') + '" title="A PDF-ben szerepeljen-e a darabszám"><span class="pt">Darab a PDF-ben</span><label class="inl"><input type="checkbox" data-f="showN" data-rid="' + r.id + '"' + (r.showN ? ' checked' : '') + '></label></div>' + pinProp(r, !!(curBlock() && curBlock().comp)) + lockProp(r) + '</div>' + fld('Megjegyzés', inpHTML('label', id, r.label, 'nem kötelező'), true) + hideRow(r) + '</div>';
   }
   return '';
 }
@@ -2424,7 +2424,7 @@ function chLayout(type) {
       /* csak a konkrét eszköz és a jelölés; a típusszó (mikrofon, DI) nem foglal helyet, ha nincs kitöltve */
       if (r.kind === 'mic') { if (ok(r,'model') && filled(r.model)) a.push(r.model); }
       else if (r.kind === 'di') {
-        const t = ok(r,'model') ? [r.dbox ? DBOX_OPT[r.dbox] : '', r.model].filter(filled).join(' ') : '';
+        const t = ok(r,'model') ? [(r.dbox && !hv(r, 'dbox')) ? DBOX_OPT[r.dbox] : '', r.model].filter(filled).join(' ') : '';
         if (!lh(r, 'kind')) a.push('DI' + (t ? ' (' + t + ')' : ''));
       }
       else if (r.kind && ok(r,'kind')) a.push(IN_OPT[r.kind] || '');
@@ -2445,7 +2445,7 @@ function chLayout(type) {
         if (ok(r,'model') && filled(r.model)) a.push(r.model.trim());
         else if (ok(r,'kind') && !(filled(r.model) && lh(r, 'model'))) a.push('mikrofon');
       } else if (r.kind === 'di') {
-        const d = ok(r,'model') ? ({active:'aktív ', passive:'passzív ', both:'aktív/passzív '}[r.dbox] || '') : '';
+        const d = (ok(r,'model') && !hv(r, 'dbox')) ? ({active:'aktív ', passive:'passzív ', both:'aktív/passzív '}[r.dbox] || '') : '';
         if (!lh(r, 'kind')) a.push(d + 'DI' + (ok(r,'model') && filled(r.model) ? ' (' + r.model.trim() + ')' : ''));
       } else if (r.kind && ok(r,'kind')) a.push(IN_OPT[r.kind] || '');
       if (ok(r,'stand') && r.kind === 'mic' && r.stand) a.push(r.stand === 'S' ? 'kis állvány' : 'nagy állvány');
@@ -2459,9 +2459,9 @@ function chLayout(type) {
     const r = x.r;
     if (type === 'out') {
       const nm = r.kind === 'main' ? r.label : (r.label || (x.b.hidden ? '' : x.b.title));
-      return [nm, OUT_OPT[r.kind]].filter(filled).join(' · ');
+      return [hv(r, 'label') ? '' : nm, OUT_OPT[r.kind]].filter(filled).join(' · ');
     }
-    return r.label;
+    return hv(r, 'label') ? '' : r.label;
   };
   const smart = !!S.smart, n = rows.length;
   const hasInfo = !smart && rows.some(x => filled(info(x)));
@@ -2982,16 +2982,19 @@ document.addEventListener('click', e => {
 function hideRow(r) {
   const a = [], add = (k, t) => a.push('<button type="button" class="hchip' + (hv(r, k) ? ' off' : '') + '" data-hide="' + k + '" data-rid="' + r.id + '" data-now="' + (hv(r, k) ? 1 : 0) + '" title="' + (hv(r, k) ? 'Rejtett a PDF-ből – kattints a visszaadáshoz' : 'Elrejtés a PDF-ből') + '">' + (hv(r, k) ? '⊘ ' : '👁 ') + t + '</button>');
   if (r.type === 'in') {
+    if (filled(r.label)) add('label', 'Forrás');
     if (r.kind === 'mic') { if (filled(r.model)) add('model', 'Típus: ' + r.model); else add('kind', 'Mikrofon'); }
-    else if (r.kind === 'di') { add('kind', 'DI'); if (filled(r.model)) add('model', 'Típus'); }
+    else if (r.kind === 'di') { add('kind', 'DI'); if (r.dbox) add('dbox', DBOX_OPT[r.dbox] || 'Aktív/passzív'); if (filled(r.model)) add('model', 'Típus: ' + r.model); }
     else if (r.kind) add('kind', IN_OPT[r.kind] || 'Típus');
     if (r.kind === 'mic' && r.stand) add('stand', 'Állvány');
     if (r.rf) add('rf', 'RF');
   } else if (r.type === 'out') {
+    if (filled(r.label)) add('label', 'Cél');
     if (r.kind) add('kind', OUT_OPT[r.kind] || 'Típus');
     if (r.kind === 'iem' && r.rf) add('rf', 'RF');
   }
-  if (filled(r.note)) add('note', 'Megjegyzés');
+  if (r.type === 'power' || r.type === 'note') add('row', r.type === 'power' ? 'Áram sor' : 'Megjegyzés sor');
+  else if (filled(r.note)) add('note', 'Megjegyzés');
   return a.length ? '<div class="hchips"><span>Elrejtés a PDF-ből:</span>' + a.join('') + '</div>' : '';
 }
 function doAct(bt) {
